@@ -4,11 +4,11 @@ export { languages, type Lang } from "@websites/core/i18n";
 
 export const ui = {
   de: {
-    "nav.duo": "Duo",
+    "nav.home": "Home",
+    "nav.bio": "Bio",
     "nav.medien": "Medien",
-    "nav.konzerte": "Konzerte",
-    "nav.presse": "Presse",
     "nav.kontakt": "Kontakt",
+    "nav.konzerte": "Konzerte",
     "nav.main": "Hauptnavigation",
     "nav.menu": "Menü",
     skip: "Zum Inhalt springen",
@@ -17,15 +17,13 @@ export const ui = {
     "footer.datenschutz": "Datenschutzerklärung",
     "footer.contact": "Kontakt",
     "footer.copyright": "© ex nihilo",
-    "cta.concerts": "Konzerte ansehen",
-    "cta.booking": "Duo anfragen",
   },
   en: {
-    "nav.duo": "Duo",
+    "nav.home": "Home",
+    "nav.bio": "Bio",
     "nav.medien": "Media",
-    "nav.konzerte": "Concerts",
-    "nav.presse": "Press",
     "nav.kontakt": "Contact",
+    "nav.konzerte": "Concerts",
     "nav.main": "Main navigation",
     "nav.menu": "Menu",
     skip: "Skip to content",
@@ -34,8 +32,6 @@ export const ui = {
     "footer.datenschutz": "Privacy policy (German)",
     "footer.contact": "Contact",
     "footer.copyright": "© ex nihilo",
-    "cta.concerts": "View concerts",
-    "cta.booking": "Book the duo",
   },
 } as const;
 

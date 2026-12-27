@@ -16,8 +16,8 @@ Release / date: ____________ Tester: ____________
 - [ ] Skip link: first Tab on any page shows "Zum Inhalt springen",
       Enter jumps to #main
 - [ ] Tab order follows visual order on every page (nav → content → footer)
-- [ ] Focus ring (gold) visible on every interactive element —
-      including teaser cards and concert "Tickets" buttons
+- [ ] Focus ring (light blue) visible on every interactive element —
+      including concert "Tickets" buttons
 - [ ] Drawer: Enter on burger opens it; focus is inside; Tab cycles
       within drawer (never escapes to background); Esc closes; focus
       returns to the burger; overlay click closes

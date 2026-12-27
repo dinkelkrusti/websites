@@ -48,7 +48,7 @@ For a single site: `pnpm --filter cv build`, `pnpm --filter cv preview`, …
 
 ## Content
 
-- **ex nihilo:** concerts, photos and press quotes in
+- **ex nihilo:** concerts and photos in
   `sites/ex-nihilo/src/content/`.
 - **CV:** personal data in `sites/cv/src/data/profile.ts`; experience,
   education, projects (one YAML file each) and `skills.yaml` in

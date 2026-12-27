@@ -34,14 +34,4 @@ const photos = defineCollection({
     }),
 });
 
-// Press quotes: original wording kept, never paraphrased
-const quotes = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/quotes" }),
-  schema: z.object({
-    quote: z.string(),
-    source: z.string(), // e.g. "Süddeutsche Zeitung, 12.03.2026"
-    url: z.url().optional(),
-  }),
-});
-
-export const collections = { concerts, photos, quotes };
+export const collections = { concerts, photos };

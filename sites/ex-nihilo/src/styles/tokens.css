@@ -2,22 +2,27 @@
 @import "@websites/core/styles/base.css";
 
 :root {
-  /* palette */
-  --color-void: #131110;
-  --color-surface: #1c1916;
-  --color-surface-gold: #282319;
-  --color-ink: #f3eee3;
-  --color-text-soft: #c6beac;
-  --color-gold: #c9a24f;
-  --color-gold-bright: #e3c87e;
+  /* palette: night sky, silver, a cold blue, and the orange of the
+     instruments' varnish. Orange is for the few things that matter now:
+     current page, main button, upcoming dates. */
+  --color-night: #0b0f17;
+  --color-surface: #171e2a;
+  --color-surface-raised: #222c3c;
+  --color-silver: #dde3ec;
+  --color-text-soft: #a4afc0;
+  --color-line: #728096;
+  --color-blue: #8db4e6;
+  --color-blue-bright: #bdd7f7;
+  --color-orange: #f2985a;
+  --color-orange-bright: #ffb27d;
 
   /* semantic names used by the shared base styles */
-  --color-bg: var(--color-void);
-  --color-text: var(--color-ink);
+  --color-bg: var(--color-night);
+  --color-text: var(--color-silver);
   --color-muted: var(--color-text-soft);
-  --color-accent: var(--color-gold);
-  --color-accent-strong: var(--color-gold-bright);
-  --color-on-accent: var(--color-void);
+  --color-accent: var(--color-blue);
+  --color-accent-strong: var(--color-blue-bright);
+  --color-on-accent: var(--color-night);
 
   /* fluid type */
   --fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
@@ -42,9 +47,7 @@
   --space-section: clamp(4rem, 8vw, 8rem);
 
   /* misc */
-  --border-hairline: 1px solid
-    color-mix(in srgb, var(--color-gold) 55%, transparent);
-  --radius-md: 8px;
+  --radius-md: 0; /* square corners; used by the shared base styles */
   --transition: 180ms ease-out;
   --measure: 70ch;
 }

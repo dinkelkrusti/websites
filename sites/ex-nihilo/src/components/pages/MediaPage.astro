@@ -12,16 +12,7 @@ const videos: { id: string; title: string }[] = [
 ];
 ---
 
-<PageHero
-  lang={lang}
-  kicker={lang === "de" ? "Medien" : "Media"}
-  title={lang === "de" ? "Medien" : "Media"}
-  intro={
-    lang === "de"
-      ? "Bilder und Klänge aus dem Nichts."
-      : "Sights and sounds out of nothing."
-  }
-/>
+<PageHero lang={lang} title={lang === "de" ? "Medien" : "Media"} />
 
 <section>
   <h2>{lang === "de" ? "Fotos" : "Photos"}</h2>
@@ -83,7 +74,6 @@ const videos: { id: string; title: string }[] = [
   .gallery-item img {
     width: 100%;
     height: auto;
-    border-radius: var(--radius-md);
   }
   .videos {
     display: grid;

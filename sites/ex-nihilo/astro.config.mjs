@@ -13,11 +13,8 @@ export default defineConfig({
   base,
   integrations: [
     sitemap({
-      // Skip the 404, the noindex pages, and the language-picker root.
-      filter: (page) =>
-        !page.includes("/404") &&
-        !page.includes("/presse-kit") &&
-        page !== root,
+      // Skip the 404 and the language-picker root.
+      filter: (page) => !page.includes("/404") && page !== root,
     }),
   ],
 });

@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import type { Lang } from "../../i18n/ui";
+import BioPage from "../../components/pages/BioPage.astro";
+const lang: Lang = "en";
+---
+
+<BaseLayout
+  lang={lang}
+  title="ex nihilo | Bio"
+  description="ex nihilo: short biographies of Violeta Kadesha and Jakob Grabenhorst."
+>
+  <BioPage lang={lang} />
+</BaseLayout>

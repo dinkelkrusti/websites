@@ -4,32 +4,25 @@ import type { Lang } from "./ui";
 export { BASE, stripBase, withBase } from "@websites/core/base";
 export { getLangFromUrl } from "@websites/core/i18n";
 
-export const pages = [
-  "duo",
-  "medien",
-  "konzerte",
-  "presse",
-  "kontakt",
-] as const;
-export type PageKey = (typeof pages)[number] | "home";
+/** Pages in navigation order */
+export const pages = ["home", "bio", "medien", "kontakt", "konzerte"] as const;
+export type PageKey = (typeof pages)[number];
 
 /** Slug map per language */
 export const slugMap: Record<Lang, Record<PageKey, string>> = {
   de: {
     home: "",
-    duo: "duo",
+    bio: "bio",
     medien: "medien",
-    konzerte: "konzerte",
-    presse: "presse",
     kontakt: "kontakt",
+    konzerte: "konzerte",
   },
   en: {
     home: "",
-    duo: "duo",
+    bio: "bio",
     medien: "media",
-    konzerte: "concerts",
-    presse: "press",
     kontakt: "contact",
+    konzerte: "concerts",
   },
 };
 

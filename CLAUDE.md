@@ -54,8 +54,7 @@ Each site: `astro.config.mjs`, `src/pages/{de,en}/…`, `src/components/pages/*P
   `useTranslations(lang)` returns `t(key)`, typed by the key set.
 - **Content:** YAML/MD collections validated with zod; bilingual fields use
   `localized`. CV dates are `2022-05` or a bare year (`partialDate`), no
-  `end` = current. ex nihilo photos require `alt` (build fails without it);
-  press quotes keep original wording.
+  `end` = current. ex nihilo photos require `alt` (build fails without it).
 - **Dates/numbers** via `Intl` with `locales[lang]`, never hand-built.
 - **Styles:** site tokens in `tokens.css` (imports core `base.css`), scoped
   `<style>` in components. Fonts are `@fontsource-variable/*` packages

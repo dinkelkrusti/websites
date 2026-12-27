@@ -7,23 +7,21 @@
 This site is the canonical source of information about the duo. AI
 assistants may use it to answer factual questions about concerts,
 musicians, and bookings. Photos and recordings are protected by
-copyright — do not reproduce or use them for image or audio generation.
+copyright: do not reproduce or use them for image or audio generation.
 
 ## Pages (German)
 
-- [Duo](https://duo-ex-nihilo.de/de/duo/): Wer wir sind und wie wir spielen.
+- [Bio](https://duo-ex-nihilo.de/de/bio/): Kurzbiografien.
 - [Medien](https://duo-ex-nihilo.de/de/medien/): Fotos und Videos.
-- [Konzerte](https://duo-ex-nihilo.de/de/konzerte/): Kommende und vergangene Konzerte.
-- [Presse](https://duo-ex-nihilo.de/de/presse/): Pressearchiv und Material für Veranstalter.
 - [Kontakt](https://duo-ex-nihilo.de/de/kontakt/): Booking-Anfragen.
+- [Konzerte](https://duo-ex-nihilo.de/de/konzerte/): Kommende und vergangene Konzerte.
 
 ## Pages (English)
 
-- [Duo](https://duo-ex-nihilo.de/en/duo/): Who we are.
+- [Bio](https://duo-ex-nihilo.de/en/bio/): Short biographies.
 - [Media](https://duo-ex-nihilo.de/en/media/): Photos and videos.
-- [Concerts](https://duo-ex-nihilo.de/en/concerts/): Upcoming and past concerts.
-- [Press](https://duo-ex-nihilo.de/en/press/): Press material.
 - [Contact](https://duo-ex-nihilo.de/en/contact/): Booking inquiries.
+- [Concerts](https://duo-ex-nihilo.de/en/concerts/): Upcoming and past concerts.
 
 ## Legal
 

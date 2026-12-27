@@ -1,10 +1,12 @@
 ---
+import SocialLinks from "./SocialLinks.astro";
 import { useTranslations, type Lang, type UiKey } from "../i18n/ui";
 import {
   pages,
   pageFromPath,
   localizedPath,
   switchLangPath,
+  type PageKey,
 } from "../i18n/utils";
 
 interface Props {
@@ -14,7 +16,9 @@ interface Props {
 const { lang, pathname } = Astro.props;
 const t = useTranslations(lang);
 const current = pageFromPath(pathname, lang);
-const navKey = (page: string) => `nav.${page}` as UiKey;
+// Compare paths: pageFromPath() falls back to "home" on legal pages and the 404.
+const isCurrent = (page: PageKey) => pathname === localizedPath(lang, page);
+const navKey = (page: PageKey) => `nav.${page}` as UiKey;
 const otherLang: Lang = lang === "de" ? "en" : "de";
 ---
 
@@ -30,7 +34,7 @@ const otherLang: Lang = lang === "de" ? "en" : "de";
           <li>
             <a
               href={localizedPath(lang, page)}
-              aria-current={current === page ? "page" : undefined}
+              aria-current={isCurrent(page) ? "page" : undefined}
             >
               {t(navKey(page))}
             </a>
@@ -44,6 +48,7 @@ const otherLang: Lang = lang === "de" ? "en" : "de";
       >
         {otherLang === "en" ? "EN" : "DE"}
       </a>
+      <SocialLinks />
     </nav>
 
     <button
@@ -64,7 +69,7 @@ const otherLang: Lang = lang === "de" ? "en" : "de";
           <li>
             <a
               href={localizedPath(lang, page)}
-              aria-current={current === page ? "page" : undefined}
+              aria-current={isCurrent(page) ? "page" : undefined}
             >
               {t(navKey(page))}
             </a>
@@ -78,6 +83,7 @@ const otherLang: Lang = lang === "de" ? "en" : "de";
       >
         {otherLang === "en" ? "EN" : "DE"}
       </a>
+      <SocialLinks />
     </nav>
   </dialog>
 </header>
@@ -104,9 +110,8 @@ const otherLang: Lang = lang === "de" ? "en" : "de";
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--color-void) 92%, transparent);
+    background: color-mix(in srgb, var(--color-night) 92%, transparent);
     backdrop-filter: blur(8px);
-    border-block-end: var(--border-hairline);
   }
   .header-inner {
     max-width: 72rem;
@@ -122,7 +127,7 @@ const otherLang: Lang = lang === "de" ? "en" : "de";
     font-style: italic;
     font-size: 1.25rem;
     letter-spacing: 0.08em;
-    color: var(--color-ink);
+    color: var(--color-silver);
     text-decoration: none;
   }
   .desktop-nav {
@@ -152,10 +157,10 @@ const otherLang: Lang = lang === "de" ? "en" : "de";
     position: relative;
   }
   .desktop-nav ul a:hover {
-    color: var(--color-ink);
+    color: var(--color-silver);
   }
   .desktop-nav ul a[aria-current="page"] {
-    color: var(--color-ink);
+    color: var(--color-silver);
   }
   .desktop-nav ul a[aria-current="page"]::after {
     content: "";
@@ -163,10 +168,10 @@ const otherLang: Lang = lang === "de" ? "en" : "de";
     left: 0;
     right: 0;
     bottom: 0;
-    border-block-end: 1px solid var(--color-gold);
+    border-block-end: 2px solid var(--color-orange);
   }
   .lang-switch {
-    color: var(--color-gold);
+    color: var(--color-blue);
     text-decoration: none;
     font-size: var(--fs-small);
     letter-spacing: 0.1em;
@@ -185,7 +190,7 @@ const otherLang: Lang = lang === "de" ? "en" : "de";
     display: block;
     width: 22px;
     height: 2px;
-    background: var(--color-ink);
+    background: var(--color-silver);
     position: absolute;
     inset-inline-start: 11px;
     content: "";
@@ -208,9 +213,8 @@ const otherLang: Lang = lang === "de" ? "en" : "de";
     max-width: none;
     margin: 0;
     background: var(--color-surface);
-    color: var(--color-ink);
+    color: var(--color-silver);
     border: none;
-    border-inline-start: var(--border-hairline);
     padding: var(--space-6) var(--space-5);
   }
   .drawer::backdrop {
@@ -227,12 +231,12 @@ const otherLang: Lang = lang === "de" ? "en" : "de";
     display: block;
     min-height: 48px;
     padding: var(--space-3) 0;
-    color: var(--color-ink);
+    color: var(--color-silver);
     text-decoration: none;
     font-size: 1.125rem;
   }
   .drawer a[aria-current="page"] {
-    color: var(--color-gold-bright);
+    color: var(--color-orange);
   }
   .drawer .lang-switch {
     display: inline-block;

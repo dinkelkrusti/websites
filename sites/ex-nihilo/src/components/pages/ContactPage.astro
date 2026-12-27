@@ -5,38 +5,31 @@ const { lang } = Astro.props as { lang: "de" | "en" };
 const strings = {
   de: {
     heading: "Kontakt",
-    intro: "Anfrage für ein Konzert oder einfach nur Hallo?",
     name: "Name",
     email: "E-Mail",
     date: "Datum der Veranstaltung (optional)",
     message: "Nachricht",
     submit: "Nachricht öffnen",
     privacy:
-      "Es werden keine Daten auf dieser Website gespeichert — die Nachricht öffnet sich in deinem E-Mail-Programm.",
+      "Es werden keine Daten auf dieser Website gespeichert. Die Nachricht öffnet sich in deinem E-Mail-Programm.",
     direct: "Oder direkt: ",
   },
   en: {
     heading: "Contact",
-    intro: "Concert inquiry or just saying hello?",
     name: "Name",
     email: "Email",
     date: "Event date (optional)",
     message: "Message",
     submit: "Open message",
     privacy:
-      "No data is stored on this website — the message opens in your email client.",
+      "No data is stored on this website. The message opens in your email client.",
     direct: "Or directly: ",
   },
 }[lang];
 const emailAddress = "violkadesha@yahoo.gr";
 ---
 
-<PageHero
-  lang={lang}
-  kicker={strings.heading}
-  title={strings.heading}
-  intro={strings.intro}
-/>
+<PageHero lang={lang} title={strings.heading} />
 
 <form class="contact-form" data-email={emailAddress}>
   <div class="field-row">
@@ -98,7 +91,7 @@ const emailAddress = "violkadesha@yahoo.gr";
         const data = new FormData(form);
         if (String(data.get("company") || "")) return; // honeypot
         const to = String(form.dataset.email);
-        const subject = `ex nihilo — ${data.get("name")}`;
+        const subject = `ex nihilo: ${data.get("name")}`;
         const body = [
           data.get("date"),
           data.get("message"),
@@ -139,9 +132,9 @@ const emailAddress = "violkadesha@yahoo.gr";
   .field input,
   .field textarea {
     background: var(--color-surface);
-    color: var(--color-ink);
-    border: var(--border-hairline);
-    border-radius: var(--radius-md);
+    color: var(--color-silver);
+    border: none;
+    border-block-end: 1px solid var(--color-line);
     padding: var(--space-3);
     font: inherit;
     min-height: 48px;
@@ -157,17 +150,16 @@ const emailAddress = "violkadesha@yahoo.gr";
   }
   .submit-btn {
     justify-self: start;
-    background: var(--color-gold);
-    color: var(--color-void);
+    background: var(--color-orange);
+    color: var(--color-night);
     border: none;
-    border-radius: var(--radius-md);
     min-height: 44px;
     padding: var(--space-3) var(--space-5);
     font: inherit;
     cursor: pointer;
   }
   .submit-btn:hover {
-    background: var(--color-gold-bright);
+    background: var(--color-orange-bright);
   }
   .direct {
     margin-block-start: var(--space-6);

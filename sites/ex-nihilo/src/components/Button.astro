@@ -30,31 +30,29 @@ const Tag = href ? "a" : "button";
     justify-content: center;
     min-height: 44px; /* touch floor, 3.3 */
     padding: var(--space-3) var(--space-5);
-    border-radius: var(--radius-md);
     font-family: var(--font-sans), sans-serif;
     font-size: var(--fs-body);
     text-decoration: none;
-    border: var(--border-hairline);
+    border: none;
     cursor: pointer;
     transition:
       background var(--transition),
       color var(--transition);
   }
   .btn--primary {
-    background: var(--color-gold);
-    color: var(--color-void);
-    border-color: transparent;
+    background: var(--color-orange);
+    color: var(--color-night);
   }
   .btn--primary:hover {
-    background: var(--color-gold-bright);
-    color: var(--color-void);
+    background: var(--color-orange-bright);
+    color: var(--color-night);
   }
   .btn--secondary {
-    background: transparent;
-    color: var(--color-gold);
+    background: var(--color-surface);
+    color: var(--color-blue);
   }
   .btn--secondary:hover {
-    background: var(--color-surface-gold);
-    color: var(--color-gold-bright);
+    background: var(--color-surface-raised);
+    color: var(--color-blue-bright);
   }
 </style>

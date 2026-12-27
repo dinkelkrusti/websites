@@ -1,0 +1,90 @@
+---
+import PageHero from "../PageHero.astro";
+import { Image } from "astro:assets";
+import violetaPhoto from "../../assets/bios/violeta-kadesha.jpg";
+import jakobPhoto from "../../assets/bios/jakob-grabenhorst.jpg";
+
+const { lang } = Astro.props as { lang: "de" | "en" };
+
+// Violeta and Jakob are writing their own texts; give each bio its own `text`
+// (de and en) once they are ready.
+const placeholder =
+  lang === "de"
+    ? "Platzhaltertext: Die Kurzbiografie folgt in Kürze."
+    : "Placeholder text: the short biography will follow soon.";
+
+const bios = [
+  {
+    name: "Violeta Kadesha",
+    instrument: lang === "de" ? "Violine" : "Violin",
+    photo: violetaPhoto,
+    photoAlt:
+      lang === "de"
+        ? "Violeta Kadesha mit ihrer Violine"
+        : "Violeta Kadesha with her violin",
+    text: placeholder,
+  },
+  {
+    name: "Jakob Grabenhorst",
+    instrument: lang === "de" ? "Violoncello & Gesang" : "Cello & Voice",
+    photo: jakobPhoto,
+    photoAlt:
+      lang === "de"
+        ? "Jakob Grabenhorst mit seinem Violoncello"
+        : "Jakob Grabenhorst with his cello",
+    text: placeholder,
+  },
+];
+---
+
+<PageHero lang={lang} title="Bio" />
+
+<section class="bios">
+  {bios.map((bio) => (
+    <article class="bio-card" id={bio.name.toLowerCase().replace(/\s+/g, "-")}>
+      <div class="bio-photo">
+        <Image
+          src={bio.photo}
+          alt={bio.photoAlt}
+          width={720}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div>
+        <h2>{bio.name}</h2>
+        <p class="bio-instrument">{bio.instrument}</p>
+        <p>{bio.text}</p>
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+  .bios {
+    display: grid;
+    gap: var(--space-5);
+    padding-block-end: var(--space-6);
+  }
+  @media (min-width: 768px) {
+    .bios {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .bio-photo {
+    aspect-ratio: 4 / 5;
+    margin-block-end: var(--space-4);
+    overflow: hidden;
+  }
+  .bio-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* faces sit in the upper third — keep them in frame */
+    object-position: center 25%;
+  }
+  .bio-instrument {
+    color: var(--color-blue);
+    font-size: var(--fs-small);
+  }
+</style>
