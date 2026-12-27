@@ -11,17 +11,17 @@ copyright: do not reproduce or use them for image or audio generation.
 
 ## Pages (German)
 
+- [Konzerte](https://duo-ex-nihilo.de/de/konzerte/): Kommende und vergangene Konzerte.
 - [Bio](https://duo-ex-nihilo.de/de/bio/): Kurzbiografien.
 - [Medien](https://duo-ex-nihilo.de/de/medien/): Fotos und Videos.
 - [Kontakt](https://duo-ex-nihilo.de/de/kontakt/): Booking-Anfragen.
-- [Konzerte](https://duo-ex-nihilo.de/de/konzerte/): Kommende und vergangene Konzerte.
 
 ## Pages (English)
 
+- [Concerts](https://duo-ex-nihilo.de/en/concerts/): Upcoming and past concerts.
 - [Bio](https://duo-ex-nihilo.de/en/bio/): Short biographies.
 - [Media](https://duo-ex-nihilo.de/en/media/): Photos and videos.
 - [Contact](https://duo-ex-nihilo.de/en/contact/): Booking inquiries.
-- [Concerts](https://duo-ex-nihilo.de/en/concerts/): Upcoming and past concerts.
 
 ## Legal
 

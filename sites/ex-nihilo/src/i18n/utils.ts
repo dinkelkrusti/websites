@@ -5,7 +5,7 @@ export { BASE, stripBase, withBase } from "@websites/core/base";
 export { getLangFromUrl } from "@websites/core/i18n";
 
 /** Pages in navigation order */
-export const pages = ["home", "bio", "medien", "kontakt", "konzerte"] as const;
+export const pages = ["home", "konzerte", "bio", "medien", "kontakt"] as const;
 export type PageKey = (typeof pages)[number];
 
 /** Slug map per language */
