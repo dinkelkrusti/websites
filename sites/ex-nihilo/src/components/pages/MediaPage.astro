@@ -14,7 +14,7 @@ const videos: { id: string; title: string }[] = [
 
 <PageHero
   lang={lang}
-  kicker="Medien"
+  kicker={lang === "de" ? "Medien" : "Media"}
   title={lang === "de" ? "Medien" : "Media"}
   intro={
     lang === "de"

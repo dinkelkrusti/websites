@@ -13,7 +13,7 @@ const strings = {
     kitNote:
       "Bios, Fotos und Kontakt auf einer Seite — per Strg+P auch als PDF exportierbar.",
     kitOpen: "Pressemappe öffnen",
-    rider: "Technik: Dach, Essen und Getränke.",
+    rider: "Technische Anforderungen auf Anfrage.",
   },
   en: {
     quotes: "Voices",
@@ -21,14 +21,14 @@ const strings = {
     kitNote:
       "German-language press kit with bios, photos and contact details — also exports as a PDF via Ctrl+P.",
     kitOpen: "Open press kit",
-    rider: "Technical requirements: Roof, Food, and Drinks.",
+    rider: "Technical requirements on request.",
   },
 }[lang];
 ---
 
 <PageHero
   lang={lang}
-  kicker="Presse"
+  kicker={lang === "de" ? "Presse" : "Press"}
   title={lang === "de" ? "Presse" : "Press"}
   intro={
     lang === "de"
@@ -37,21 +37,23 @@ const strings = {
   }
 />
 
-<section>
-  <h2>{strings.quotes}</h2>
-  {quotes.map((quote) => (
-    <blockquote lang={lang === "en" ? "de" : undefined}>
-      <p>„{quote.data.quote}“</p>
-      <footer>
-        {quote.data.url ? (
-          <a href={quote.data.url}>{quote.data.source}</a>
-        ) : (
-          <cite>{quote.data.source}</cite>
-        )}
-      </footer>
-    </blockquote>
-  ))}
-</section>
+{quotes.length > 0 && (
+  <section>
+    <h2>{strings.quotes}</h2>
+    {quotes.map((quote) => (
+      <blockquote lang={lang === "en" ? "de" : undefined}>
+        <p>„{quote.data.quote}“</p>
+        <footer>
+          {quote.data.url ? (
+            <a href={quote.data.url}>{quote.data.source}</a>
+          ) : (
+            <cite>{quote.data.source}</cite>
+          )}
+        </footer>
+      </blockquote>
+    ))}
+  </section>
+)}
 
 <section>
   <h2>{strings.kit}</h2>
